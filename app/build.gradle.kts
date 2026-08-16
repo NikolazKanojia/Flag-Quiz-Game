@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    id("androidx.navigation.safeargs.kotlin")
 }
 
 android {
@@ -39,7 +40,8 @@ android {
 }
 
 dependencies {
-
+    implementation(libs.androidx.fragment)
+    val nav_version = "2.9.8"
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -50,4 +52,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     //chart
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    //navigation
+    implementation("androidx.navigation:navigation-fragment:${nav_version}")
+    implementation("androidx.navigation:navigation-ui:${nav_version}")
 }
